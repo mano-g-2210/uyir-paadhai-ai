@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uyir Paadhai AI — Road Safety</title><meta name="theme-color" content="#3d0a14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<!-- ARRIVAL -->
+<div id="arrival"><div class="ring"></div><p class="kicker">ROAD SAFETY • EMERGENCY CARE</p>
+<h1><span>UYIR</span><span class="outline">PAADHAI</span></h1>
+<p class="quote" id="quote"></p><p class="credit">Created by TEAM CRYSTA</p>
+<button id="skipBtn">Enter →</button><div class="bar"><i id="barFill"></i></div></div>
+
+<!-- ADMIN LOGIN FRONT -->
+<div id="loginGate" class="hidden"><div class="loginCard">
+<p class="kicker gold">ADMIN DASHBOARD</p><h2>UYIR<br>PAADHAI <em>AI</em></h2>
+<p class="muted">Login to enter the emergency command centre.</p>
+<label>User ID<input id="uid" autocomplete="username" placeholder="Enter user ID"></label>
+<label>Password<input id="pwd" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+<p id="loginErr" class="err"></p>
+<button id="loginBtn" class="bigBtn">Login → Dashboard</button>
+<button id="showPwd" class="ghost">👁 Show password</button>
+<p class="credit">Created by TEAM CRYSTA</p></div></div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+<header><b>UYIR PAADHAI <em>AI</em></b><nav>
+<a href="#dashboard">Dashboard</a><a href="#sos">SOS</a><a href="#hospitals">Hospitals</a><a href="#ambulance">Ambulance</a><a href="#crash">Crash</a><a href="#contacts">Contacts</a><a href="#ask">Ask AI</a>
+</nav><button id="voiceBtn">🔊 Tamil Voice</button><button id="logoutBtn">Logout</button></header>
+<div class="ticker"><span>🚑 AMBULANCE READY • 🏥 NEAREST HOSPITAL LIVE • 🆘 ONE-TAP SOS • 📍 LOCATION SHARED • ❤️ EVERY SECOND SAVES A LIFE • </span></div>
+
+<section class="hero"><div><p class="kicker">AI ROAD SAFETY • EMERGENCY CARE</p>
+<h1>UYIR<br><span>PAADHAI</span></h1><p class="lead">Accident detected. Help dispatched. Hospital ready.<br><b>Every second saves a life.</b></p>
+<div class="row"><a class="cta" href="#sos">🆘 Emergency SOS</a><a class="cta alt" href="#hospitals">🏥 Nearest Hospital</a></div>
+<p class="credit">Created by TEAM CRYSTA</p></div>
+<div class="orbWrap"><div class="orb">🚑</div><span class="chip c1">SOS</span><span class="chip c2">GPS</span><span class="chip c3">AI</span><span class="chip c4">108</span></div></section>
+
+<div class="marqueeBand"><div class="marqueeTrack"><span>❤️ EVERY SECOND SAVES A LIFE ✦ 🚑 AMBULANCE READY ✦ 🏥 HOSPITAL READY ✦ 🆘 ONE-TAP SOS ✦ TEAM CRYSTA ✦ </span></div></div>
+
+<section id="dashboard" class="band maroon"><h2 class="giant">DASHBOARD</h2>
+<div class="grid stats">
+<div class="card gold"><b id="stSos">0</b><span>SOS Alerts</span></div>
+<div class="card emerald"><b id="stHosp" data-count="6">0</b><span>Hospitals Linked</span></div>
+<div class="card coral"><b id="stAmb" data-count="4">0</b><span>Ambulances Ready</span></div>
+<div class="card pink"><b id="stResp" data-count="6.4" data-dec="1" data-suffix="m">0m</b><span>Avg Response</span></div>
+<div class="card lime"><b id="stLives" data-count="128">0</b><span>Lives Assisted</span></div>
+<div class="card ivory"><b id="clock">--:--</b><span>Live Clock</span></div></div>
+<div class="panel"><h3>📊 Emergency Activity — Last 7 Days</h3><canvas id="chart" width="900" height="240"></canvas></div>
+<div class="panel"><h3>🔄 Rescue Workflow — Golden Hour Pipeline</h3><div class="flipGrid">
+<div class="flip"><div class="flipIn"><div class="flipF gold">💥<b>1. DETECT</b></div><div class="flipB">Crash impact + sudden stop detected instantly.</div></div></div>
+<div class="flip"><div class="flipIn"><div class="flipF coral">🆘<b>2. ALERT</b></div><div class="flipB">SOS + live location sent to contacts &amp; control room.</div></div></div>
+<div class="flip"><div class="flipIn"><div class="flipF pink">🚑<b>3. DISPATCH</b></div><div class="flipB">Nearest ambulance routed with live tracking.</div></div></div>
+<div class="flip"><div class="flipIn"><div class="flipF emerald">🏥<b>4. HOSPITAL</b></div><div class="flipB">Trauma bed reserved before arrival.</div></div></div>
+<div class="flip"><div class="flipIn"><div class="flipF lime">❤️<b>5. SAVE</b></div><div class="flipB">Treatment starts inside the golden hour.</div></div></div>
+</div></div>
+<div class="panel"><h3>🚨 Live Alert Log</h3><ul id="alertLog"></ul><button id="clearLog" class="ghost">Clear Log</button></div></section>
+
+<section id="sos" class="band emerald"><h2 class="giant">SOS</h2>
+<div class="panel center"><p>Press SOS. Location + alert goes to emergency contacts &amp; nearest ambulance.</p>
+<button id="sosBtn">🆘 SOS</button><p id="sosStatus" class="status">Ready. You are protected.</p>
+<div class="row center"><button id="cancelSos" class="ghost hidden">✖ Cancel Alert</button>
+<button id="shareLoc" class="ghost">📍 Share My Location</button>
+<a class="ghost linkBtn" href="tel:108">📞 Call 108</a><a class="ghost linkBtn" href="tel:112">📞 Call 112</a></div></div></section>
+
+<section id="hospitals" class="band goldBand"><h2 class="giant dark">HOSPITALS</h2>
+<div class="row"><input id="hospSearch" placeholder="Search hospital / area..."><button id="sortHosp">Sort by Distance</button></div>
+<div id="hospList" class="grid"></div></section>
+
+<section id="ambulance" class="band coralBand"><h2 class="giant">AMBULANCE</h2>
+<div class="panel"><div class="mapWrap"><canvas id="map" width="900" height="420"></canvas><i class="scanline"></i></div>
+<p id="ambStatus" class="status">Ambulance AMB-07 ready at base.</p>
+<div class="row"><button id="dispatchBtn">🚑 Dispatch Ambulance</button><button id="resetAmb" class="ghost">Reset Route</button></div></div></section>
+
+<section id="crash" class="band pinkBand"><h2 class="giant">CRASH AI</h2>
+<div class="panel center"><div class="speed"><b id="speedVal">42</b><span>km/h</span></div>
+<input id="speed" type="range" min="0" max="120" value="42">
+<p id="crashStatus" class="status">Monitoring speed, impact &amp; sudden stop…</p>
+<div class="row center"><button id="crashBtn">💥 Test Crash Detection</button><button id="safeBtn" class="ghost">✅ I Am Safe</button></div></div></section>
+
+<section id="contacts" class="band limeBand"><h2 class="giant dark">CONTACTS</h2>
+<div class="panel"><div class="row"><input id="cName" placeholder="Name"><input id="cPhone" placeholder="Phone"><input id="cRel" placeholder="Relation"><button id="addContact">+ Add</button></div>
+<ul id="contactList"></ul></div></section>
+
+<section id="ask" class="band maroon"><h2 class="giant">ASK AI</h2>
+<div class="panel"><div id="chat"></div>
+<div class="row"><input id="chatInput" placeholder="Ask: accident aana enna pannanum?"><button id="chatSend">Send</button></div>
+<div class="row" id="quickAsk"></div></div></section>
+
+<footer><h2>UYIR PAADHAI AI</h2><p>“Every second saves a life.”</p><p class="credit">Created by TEAM CRYSTA</p></footer>
+</div><a id="floatSos" href="#sos" aria-label="Emergency SOS">🆘</a><button id="topBtn" aria-label="Back to top">↑</button><div id="toast"></div>
+<script src="script.js"></script></body></html>
