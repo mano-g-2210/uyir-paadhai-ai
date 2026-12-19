@@ -1,0 +1,25 @@
+# Uyir Paadhai AI — Created by TEAM CRYSTA
+# Backend: Netlify Functions + Netlify Blobs storage (login records)
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Clean API routes -> Netlify Functions
+[[redirects]]
+  from = "/api/login"
+  to = "/.netlify/functions/login"
+  status = 200
+
+[[redirects]]
+  from = "/api/login-records"
+  to = "/.netlify/functions/login-records"
+  status = 200
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200

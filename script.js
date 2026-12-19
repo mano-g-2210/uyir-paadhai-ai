@@ -23,9 +23,34 @@ function enterLogin(){clearInterval(barInt);$('arrival').classList.add('hidden')
 $('skipBtn').onclick=enterLogin;
 /* login */
 $('showPwd').onclick=()=>{const f=$('pwd');f.type=f.type==='password'?'text':'password';$('showPwd').textContent=f.type==='password'?'👁 Show password':'🙈 Hide password'};
-function doLogin(){if($('uid').value.trim()==='admin'&&$('pwd').value==='spartanzz123'){$('loginGate').classList.add('hidden');$('app').classList.remove('hidden');toast('✅ Welcome, Admin');speak('வணக்கம். உயிர் பாதை ஏ ஐ தயார்.');drawChart();drawMap(0)}else{$('loginErr').textContent='❌ Wrong User ID or Password. Please try again.'}}
+/* backend login: Netlify Function checks credentials + stores the login record
+   in Netlify Blobs. Local Go Live has no backend, so it falls back to a
+   hash check in the browser and mirrors the record in localStorage. */
+const PWD_HASH='7e77f7b1a0fae60588eb74dd38365408a8dd1f4010b2f4907efe1b34fa6038fa';
+async function sha256Hex(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function enterApp(){$('loginGate').classList.add('hidden');$('app').classList.remove('hidden');toast('✅ Welcome, Admin');speak('வணக்கம். உயிர் பாதை ஏ ஐ தயார்.');drawChart();drawMap(0);loadLoginRecords()}
+function mirrorLoginRecord(uid,success){try{const r=JSON.parse(localStorage.getItem('up_login_records')||'[]');r.unshift({userId:uid,success,at:new Date().toISOString(),local:true});localStorage.setItem('up_login_records',JSON.stringify(r.slice(0,50)))}catch(e){}}
+async function doLogin(){const uid=$('uid').value.trim(),pwd=$('pwd').value;$('loginErr').textContent='';$('loginBtn').disabled=true;$('loginBtn').textContent='Checking…';
+try{const res=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({userId:uid,password:pwd})});
+const data=await res.json().catch(()=>null);
+if(data&&typeof data.ok==='boolean'){mirrorLoginRecord(uid,data.ok);
+if(data.ok){if(data.token)sessionStorage.setItem('up_token',data.token);enterApp()}
+else{$('loginErr').textContent='❌ '+(data.error||'Wrong User ID or Password. Please try again.')}
+return}
+throw new Error('backend unavailable')}
+catch(e){/* local fallback (Go Live / offline): hash check only, no password in code */
+const ok=uid==='admin'&&await sha256Hex(pwd)===PWD_HASH;mirrorLoginRecord(uid,ok);
+if(ok)enterApp();else $('loginErr').textContent='❌ Wrong User ID or Password. Please try again.'}
+finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Login → Dashboard'}}
+async function loadLoginRecords(){const list=$('loginRecords'),st=$('loginRecStatus');if(!list)return;
+const render=(recs,note)=>{st.textContent=note;list.innerHTML=recs.length?recs.map(r=>'<li><span>'+(r.success?'✅':'❌')+' '+esc(r.userId)+' — '+esc(new Date(r.at).toLocaleString())+(r.city||r.country?' · '+esc([r.city,r.country].filter(Boolean).join(', ')):'')+'</span></li>').join(''):'<li>No login records yet.</li>'};
+const token=sessionStorage.getItem('up_token');
+if(token){try{const res=await fetch('/api/login-records',{headers:{authorization:'Bearer '+token}});const data=await res.json().catch(()=>null);
+if(data&&data.ok){render(data.records,'Stored in backend database (Netlify Blobs) · '+data.count+' record(s) total');return}}catch(e){}}
+render(JSON.parse(localStorage.getItem('up_login_records')||'[]'),'Backend records load on the live Netlify site. Showing this browser\'s local copy.')}
+$('refreshLogins').onclick=loadLoginRecords;
 $('loginBtn').onclick=doLogin;[$('uid'),$('pwd')].forEach(f=>f.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()}));
-$('logoutBtn').onclick=()=>{$('app').classList.add('hidden');$('loginGate').classList.remove('hidden');$('pwd').value='';toast('Logged out')};
+$('logoutBtn').onclick=()=>{sessionStorage.removeItem('up_token');$('app').classList.add('hidden');$('loginGate').classList.remove('hidden');$('pwd').value='';toast('Logged out')};
 $('voiceBtn').onclick=()=>speak('உயிர் பாதை ஏ ஐ. விபத்து நடந்தால் எஸ் ஓ எஸ் அழுத்துங்கள். அருகில் உள்ள மருத்துவமனைக்கு ஆம்புலன்ஸ் உடனே வரும்.');
 setInterval(()=>{$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})},1000);
 /* chart */
